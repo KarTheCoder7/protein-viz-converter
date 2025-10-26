@@ -1,0 +1,30 @@
+{
+  "name": "protein-viz-converter",
+  "version": "1.0.0",
+  "description": "Interactive protein network visualization component for Letta AI output",
+  "main": "ProteinVizConverter.jsx",
+  "scripts": {
+    "test": "echo \"No tests configured yet\" && exit 0"
+  },
+  "keywords": [
+    "protein",
+    "visualization",
+    "bioinformatics",
+    "react",
+    "d3",
+    "letta",
+    "ai"
+  ],
+  "author": "Your Organization",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "d3": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.0",
+    "@types/react": "^18.0.0"
+  }
+}
+

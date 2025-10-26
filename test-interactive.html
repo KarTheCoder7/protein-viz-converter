@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letta Input Tester - Interactive</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .editor-panel {
+            width: 40%;
+            background: #1e1e1e;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #667eea;
+        }
+
+        .editor-header {
+            background: #667eea;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .editor-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .editor-content {
+            flex: 1;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        #json-editor {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            background: #2d2d2d;
+            color: #d4d4d4;
+            border: none;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            padding: 16px;
+            resize: none;
+            outline: none;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 0 20px 10px 20px;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            border: 2px solid #10b981;
+            color: #166534;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 0 20px 10px 20px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .viz-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .viz-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .viz-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .context-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .viz-content {
+            flex: 1;
+            background: white;
+            position: relative;
+        }
+
+        #viz-svg {
+            background: linear-gradient(to bottom, #f9fafb 0%, #ffffff 100%);
+        }
+
+        .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #9ca3af;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .placeholder-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .connection-line {
+            stroke-linecap: round;
+            transition: all 0.3s ease;
+        }
+
+        .node-group {
+            cursor: pointer;
+        }
+
+        .node-group:hover image {
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+        }
+
+        .status-bar {
+            background: #f3f4f6;
+            padding: 8px 20px;
+            font-size: 12px;
+            color: #6b7280;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            gap: 6px;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #2d2d2d;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="editor-panel">
+        <div class="editor-header">
+            <h2>📝 Mock Letta Input (JSON)</h2>
+            <div class="editor-controls">
+                <button class="btn btn-secondary" onclick="loadExample()">Load Example</button>
+                <button class="btn btn-primary" onclick="renderVisualization()">🚀 Render Viz</button>
+            </div>
+        </div>
+        <div id="message-container"></div>
+        <div class="editor-content">
+            <textarea id="json-editor" placeholder="Paste your Letta JSON output here..."></textarea>
+        </div>
+        <div class="status-bar">
+            <div class="stats">
+                <div class="stat-item">
+                    <span>Lines:</span>
+                    <span class="stat-value" id="line-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Size:</span>
+                    <span class="stat-value" id="size-count">0 KB</span>
+                </div>
+            </div>
+            <div id="json-status">Ready</div>
+        </div>
+    </div>
+
+    <div class="viz-panel">
+        <div class="viz-header">
+            <h2>🧬 Live Visualization Preview</h2>
+            <div class="context-info" id="context-info"></div>
+        </div>
+        <div class="viz-content" id="viz-content">
+            <div class="placeholder">
+                <div class="placeholder-icon">🧬</div>
+                <h3>Waiting for Letta Input</h3>
+                <p style="max-width: 400px; margin-top: 12px;">
+                    Edit the JSON on the left or click "Load Example" to see a pre-filled mock Letta output.
+                    Then click "Render Viz" to visualize the protein network.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentData = null;
+
+        // Update editor stats
+        const editor = document.getElementById('json-editor');
+        editor.addEventListener('input', updateStats);
+
+        function updateStats() {
+            const content = editor.value;
+            const lines = content.split('\n').length;
+            const size = (new Blob([content]).size / 1024).toFixed(2);
+            
+            document.getElementById('line-count').textContent = lines;
+            document.getElementById('size-count').textContent = size + ' KB';
+        }
+
+        // Load example data
+        async function loadExample() {
+            try {
+                const response = await fetch('./example-letta-output.json');
+                const data = await response.json();
+                editor.value = JSON.stringify(data, null, 2);
+                updateStats();
+                showMessage('Example loaded! Click "Render Viz" to visualize.', 'success');
+            } catch (error) {
+                showMessage('Error loading example: ' + error.message, 'error');
+            }
+        }
+
+        // Show message
+        function showMessage(text, type) {
+            const container = document.getElementById('message-container');
+            const className = type === 'success' ? 'success-message' : 'error-message';
+            container.innerHTML = `<div class="${className}">${text}</div>`;
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    container.innerHTML = '';
+                }, 3000);
+            }
+        }
+
+        // Render visualization
+        function renderVisualization() {
+            const jsonText = editor.value.trim();
+            
+            if (!jsonText) {
+                showMessage('Please enter JSON data first!', 'error');
+                return;
+            }
+
+            try {
+                currentData = JSON.parse(jsonText);
+                
+                // Validate basic structure
+                if (!currentData.nodes || !Array.isArray(currentData.nodes)) {
+                    throw new Error('Invalid structure: "nodes" array is required');
+                }
+                
+                if (!currentData.connections || !Array.isArray(currentData.connections)) {
+                    throw new Error('Invalid structure: "connections" array is required');
+                }
+
+                // Clear previous
+                document.getElementById('viz-content').innerHTML = '<svg id="viz-svg" width="100%" height="100%"></svg>';
+                
+                // Render context
+                renderContext(currentData.research_context);
+                
+                // Render network
+                renderNetwork(currentData);
+                
+                showMessage(`✅ Rendered ${currentData.nodes.length} nodes and ${currentData.connections.length} connections!`, 'success');
+                document.getElementById('json-status').textContent = 'Valid JSON ✓';
+                document.getElementById('json-status').style.color = '#10b981';
+                
+            } catch (error) {
+                showMessage('❌ JSON Error: ' + error.message, 'error');
+                document.getElementById('json-status').textContent = 'Invalid JSON ✗';
+                document.getElementById('json-status').style.color = '#ef4444';
+            }
+        }
+
+        function renderContext(context) {
+            if (!context) return;
+            
+            const html = `
+                <span>📊 ${context.experiments_analyzed || 0} experiments</span>
+                <span>🔬 ${context.databases_searched?.length || 0} databases</span>
+                <span>📚 ${context.papers_reviewed || 0} papers</span>
+            `;
+            document.getElementById('context-info').innerHTML = html;
+        }
+
+        function renderNetwork(data) {
+            const svg = d3.select('#viz-svg');
+            const width = document.getElementById('viz-content').clientWidth;
+            const height = document.getElementById('viz-content').clientHeight;
+
+            svg.attr('width', width).attr('height', height);
+
+            const g = svg.append('g');
+
+            // Zoom
+            const zoom = d3.zoom()
+                .scaleExtent([0.5, 3])
+                .on('zoom', (event) => {
+                    g.attr('transform', event.transform);
+                });
+
+            svg.call(zoom);
+
+            // Prepare data
+            const nodes = data.nodes.map(node => ({
+                ...node,
+                x: width / 2 + (Math.random() - 0.5) * 300,
+                y: height / 2 + (Math.random() - 0.5) * 300
+            }));
+
+            const links = data.connections.map(conn => ({
+                source: conn.source,
+                target: conn.target,
+                ...conn
+            }));
+
+            // Simulation
+            const simulation = d3.forceSimulation(nodes)
+                .force('link', d3.forceLink(links).id(d => d.id).distance(150))
+                .force('charge', d3.forceManyBody().strength(-400))
+                .force('center', d3.forceCenter(width / 2, height / 2))
+                .force('collision', d3.forceCollide().radius(50));
+
+            // Draw links
+            const link = g.append('g')
+                .selectAll('line')
+                .data(links)
+                .enter().append('line')
+                .attr('class', 'connection-line')
+                .attr('stroke', d => getConnectionColor(d.type))
+                .attr('stroke-width', d => 1 + (d.strength || 0.5) * 3)
+                .attr('stroke-opacity', 0.6);
+
+            // Draw nodes
+            const node = g.append('g')
+                .selectAll('g')
+                .data(nodes)
+                .enter().append('g')
+                .attr('class', 'node-group')
+                .call(drag(simulation))
+                .on('click', (event, d) => {
+                    console.log('Node clicked:', d);
+                    alert(`Clicked: ${d.name}\n\nType: ${d.type}\n\n${d.ai_analysis ? 'Has AI analysis ✓' : 'No AI analysis'}`);
+                });
+
+            // Add circles/images
+            node.append('circle')
+                .attr('r', 30)
+                .attr('fill', d => getNodeColor(d.type))
+                .attr('stroke', 'white')
+                .attr('stroke-width', 3);
+
+            // Add labels
+            node.append('text')
+                .attr('dy', 45)
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '13px')
+                .attr('font-weight', '600')
+                .attr('fill', '#1f2937')
+                .text(d => d.name);
+
+            // Add type badge
+            node.append('text')
+                .attr('dy', 60)
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '10px')
+                .attr('fill', '#6b7280')
+                .text(d => d.type);
+
+            // Update positions
+            simulation.on('tick', () => {
+                link
+                    .attr('x1', d => d.source.x)
+                    .attr('y1', d => d.source.y)
+                    .attr('x2', d => d.target.x)
+                    .attr('y2', d => d.target.y);
+
+                node.attr('transform', d => `translate(${d.x},${d.y})`);
+            });
+        }
+
+        function getConnectionColor(type) {
+            const colors = {
+                'binds_to': '#3b82f6',
+                'phosphorylates': '#10b981',
+                'inhibits': '#ef4444',
+                'activates': '#f59e0b',
+                'regulates': '#8b5cf6'
+            };
+            return colors[type] || '#6b7280';
+        }
+
+        function getNodeColor(type) {
+            const colors = {
+                'protein': '#3b82f6',
+                'drug': '#f59e0b',
+                'binding_partner': '#8b5cf6',
+                'pathway': '#ec4899'
+            };
+            return colors[type] || '#6b7280';
+        }
+
+        function drag(simulation) {
+            function dragstarted(event) {
+                if (!event.active) simulation.alphaTarget(0.3).restart();
+                event.subject.fx = event.subject.x;
+                event.subject.fy = event.subject.y;
+            }
+
+            function dragged(event) {
+                event.subject.fx = event.x;
+                event.subject.fy = event.y;
+            }
+
+            function dragended(event) {
+                if (!event.active) simulation.alphaTarget(0);
+                event.subject.fx = null;
+                event.subject.fy = null;
+            }
+
+            return d3.drag()
+                .on('start', dragstarted)
+                .on('drag', dragged)
+                .on('end', dragended);
+        }
+
+        // Load example on startup
+        window.addEventListener('load', () => {
+            loadExample();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,462 @@
+{
+  "research_context": {
+    "notebook_summary": "CML resistance study focusing on BCR-ABL fusion protein mutations and novel therapeutic targets. Primary investigation into Y177 phosphorylation site and downstream signaling cascade effects.",
+    "experiments_analyzed": 23,
+    "databases_searched": ["PDB", "UniProt", "ChEMBL", "BindingDB", "PhosphoSitePlus"],
+    "papers_reviewed": 234,
+    "analysis_timestamp": "2025-10-26T10:30:00Z"
+  },
+  "nodes": [
+    {
+      "id": "bcr-abl",
+      "name": "BCR-ABL",
+      "type": "protein",
+      "molecular_properties": {
+        "sequence": "MLEICLKLVGCKSKKGLSSSSSCYLEEALQRPVASDFEPQGLSEAARWNSKENLLAGPSENDPNLFVALYDFVASGDNTLSITKGEKLRVLGYNHNGEWCEAQTKNGQGWVPSNYITPVNSLEKHSWYHGPVSRNAAEYLLSSGINGSFLVRESESSPGQRSISLRYEGRVYHYRINTASDGKLYVSSESRFNTLAELVHHHSTVADGLITTLHYPAPKRNKPTVYGVSPNYDKWEMERTDITMKHKLGGGQYGEVYEGVWKKYSLTVAVKTLKEDTMEVEEFLKEAAVMKEIKHPNLVQLLGVCTREPPFYIITEFMTYGNLLDYLRECNRQEVNAVVLLYMATQISSAMEYLEKKNFIHRDLAARNCLVGENHLVKVADFGLSRLMTGDTYTAHAGAKFPIKWTAPESLAYNKFSIKSDVWAFGVLLWEIATYGMSPYPGIDLSQVYELLEKDYRMERPEGCPEKVYELMRACWQWNPSDRPSFAEIHQAFETMFQESSISDEVEKELGKQGVRGAVSTLLQAPELPTKTRTSRRAAEHRDTTDVPEMPHSKGQGESDPLDHEPAVSPLLPRKERGPPEGGLNEDERLLPKDKKTNLFSALIKKKKKTAPTPPKRSSSFREMDGQPERRGAGEEEGRDISNGALAFTPLDTADPAKSPKPSNGAGVPNGALRESGGSGFRSPHLWKKSSTLTSSRLATGEEEGGGSSSKRFLRSCSASCVPHGAKDTEWRSVTLPRDLQSTGRQFDSSTFGGHKSEKPALPRKRAGENRSDQVTRGTVTPPPRLVKKNEEAADEVFKDIMESSPGSSPPNLTPKPLRRQVTVAPASGLPHKEEAGKGSALGTPAAAEPVTPTSKAGSGAPGGTSKGPAEESRVRRHKHSSESPGRDKGKLSRLKPAPPPPPAASAGKAGGKPSQSPSQEAAGEAVLGAKTKATSLVDAVNSDAAKPSQPGEGLKKPVLPATPKPQSAKPSGTPISPAPVPSTLPSASSALAGDQPSSTAFIPLISTRVSLRKTRQPPERIASGAITKGVVLDSTEALCLAISRNSEQMASHSAVLEAGKNLYTFCVSYVDSIQQMRNKFAFREAINKLENNLRELQICPATAGSGPAATQDFSKLLSSVKEISDIVQR",
+        "structure_type": "alpha_beta",
+        "binding_sites": ["Y177", "Y253", "ATP-binding"],
+        "molecular_weight": 210000
+      },
+      "metadata": {
+        "database_id": "P11274",
+        "organism": "Homo sapiens",
+        "function": "Tyrosine-protein kinase that plays a central role in cell proliferation"
+      },
+      "ai_analysis": {
+        "summary": "BCR-ABL fusion protein is the primary oncogenic driver in chronic myeloid leukemia (CML). Analysis of your research notebook reveals Y177 as a critical but underexplored phosphorylation site with significant therapeutic potential.",
+        "key_insights": [
+          "Y177 phosphorylation site shows 98% conservation across all patient samples analyzed",
+          "Your Experiment #19 demonstrates that disrupting Y177-GRB2 interaction reduces proliferation by 40%",
+          "Y177 site is UNEXPLORED in current patent landscape - major IP opportunity",
+          "Novel allosteric inhibition mechanism possible at Y177 site"
+        ],
+        "connections": [
+          {
+            "target_id": "grb2",
+            "target_name": "GRB2",
+            "interaction_type": "phosphorylates",
+            "strength": 0.95,
+            "description": "BCR-ABL phosphorylates Y177, creating high-affinity binding site for GRB2 SH2 domain. This interaction is critical for downstream RAS/MAPK pathway activation.",
+            "evidence_count": 47
+          },
+          {
+            "target_id": "imatinib",
+            "target_name": "Imatinib",
+            "interaction_type": "inhibits",
+            "strength": 0.82,
+            "description": "Imatinib binds ATP-binding pocket but 15% of patients develop resistance through gatekeeper mutations (T315I). Y177 site offers alternative targeting strategy.",
+            "evidence_count": 189
+          },
+          {
+            "target_id": "crkl",
+            "target_name": "CRKL",
+            "interaction_type": "phosphorylates",
+            "strength": 0.73,
+            "description": "Secondary phosphorylation target that mediates cell adhesion and migration pathways.",
+            "evidence_count": 34
+          }
+        ],
+        "cascade_effects": [
+          {
+            "pathway": ["BCR-ABL", "GRB2", "SOS1", "RAS", "RAF", "MEK", "ERK"],
+            "impact_description": "Disrupting Y177-GRB2 interaction blocks the entire RAS/MAPK cascade, explaining the 40% proliferation reduction in Experiment #19. This cascade is responsible for cell growth and survival signals.",
+            "confidence": 0.94,
+            "experimental_support": "Confirmed by your Experiment #19 results and 47 PubMed papers"
+          },
+          {
+            "pathway": ["BCR-ABL", "GRB2", "GAB2", "PI3K", "AKT"],
+            "impact_description": "Parallel cascade controlling cell survival and metabolism. Y177 disruption would have dual impact on both MAPK and PI3K/AKT pathways.",
+            "confidence": 0.88,
+            "experimental_support": "Observed in PhosphoSitePlus database with 98% site conservation"
+          }
+        ],
+        "evidence": [
+          {
+            "type": "experiment",
+            "title": "Experiment #19: Y177F mutation impact on cell proliferation",
+            "relevance_score": 1.0,
+            "key_finding": "Y177F mutation (preventing phosphorylation) reduced CML cell proliferation by 40% in 72h assay"
+          },
+          {
+            "type": "database",
+            "title": "PhosphoSitePlus: Y177 phosphorylation data",
+            "url": "https://www.phosphosite.org",
+            "relevance_score": 0.96,
+            "key_finding": "Y177 site shows 98% conservation across species, high phosphorylation frequency in CML samples"
+          },
+          {
+            "type": "paper",
+            "title": "Druker et al. (2001) - Efficacy and Safety of Imatinib in CML",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11259089/",
+            "relevance_score": 0.93,
+            "key_finding": "Established BCR-ABL as validated therapeutic target, but noted emergence of resistance"
+          },
+          {
+            "type": "paper",
+            "title": "Pendergast et al. (1993) - BCR-ABL-induced oncogenesis requires Y177",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8246996/",
+            "relevance_score": 0.91,
+            "key_finding": "Y177 mutation abolishes transforming activity, identifying it as essential for oncogenic function"
+          },
+          {
+            "type": "database",
+            "title": "ChEMBL: BCR-ABL kinase inhibitors",
+            "url": "https://www.ebi.ac.uk/chembl/",
+            "relevance_score": 0.85,
+            "key_finding": "189 compounds targeting ATP site, but ZERO compounds targeting Y177 site"
+          },
+          {
+            "type": "patent",
+            "title": "Patent landscape analysis: BCR-ABL therapeutics",
+            "relevance_score": 0.78,
+            "key_finding": "All existing patents focus on ATP-competitive inhibitors. Y177 allosteric inhibition is unpatented space."
+          }
+        ],
+        "recommendations": [
+          "Design peptide mimetics or small molecules that block Y177-GRB2 SH2 domain interaction",
+          "Screen compound library using fluorescence polarization assay for Y177 site binders",
+          "Validate lead compounds in Ba/F3-BCR-ABL cell line (matches your current model)",
+          "Investigate combination therapy: Y177 inhibitor + imatinib for resistant cases",
+          "File provisional patent on Y177 site inhibition before publishing results"
+        ],
+        "patent_opportunities": [
+          "Novel therapeutic approach: Allosteric BCR-ABL inhibition via Y177 site",
+          "Combination therapy for imatinib-resistant CML",
+          "Diagnostic assay: Y177 phosphorylation as biomarker for disease progression"
+        ],
+        "sar_analysis": "Structure-Activity Relationship analysis suggests Y177 pocket can accommodate small molecules (300-500 Da) with pY-mimetic warheads. Key interactions: Arg-67 and Arg-86 in GRB2 SH2 domain. Optimal compounds would be phosphotyrosine peptidomimetics with enhanced cell permeability."
+      }
+    },
+    {
+      "id": "grb2",
+      "name": "GRB2",
+      "type": "binding_partner",
+      "molecular_properties": {
+        "sequence": "MAIHYKRKSEAINVNDKKYAEGYSVDYDGGG",
+        "structure_type": "beta_sheet",
+        "binding_sites": ["SH2-domain", "SH3-N", "SH3-C"],
+        "molecular_weight": 25000
+      },
+      "metadata": {
+        "database_id": "P62993",
+        "organism": "Homo sapiens",
+        "function": "Adapter protein linking receptor tyrosine kinases to RAS signaling"
+      },
+      "ai_analysis": {
+        "summary": "GRB2 is a critical adapter protein that transmits signals from BCR-ABL to the RAS/MAPK pathway. Its SH2 domain specifically recognizes phosphorylated Y177 on BCR-ABL.",
+        "key_insights": [
+          "GRB2 acts as a molecular bridge connecting BCR-ABL to downstream signaling",
+          "Blocking GRB2-BCR-ABL interaction is therapeutically equivalent to inhibiting BCR-ABL kinase activity",
+          "GRB2 has no enzymatic activity, making it 'undruggable' by traditional methods, but PPI inhibitors show promise"
+        ],
+        "connections": [
+          {
+            "target_id": "bcr-abl",
+            "target_name": "BCR-ABL",
+            "interaction_type": "binds_to",
+            "strength": 0.95,
+            "description": "High-affinity binding to phospho-Y177 via SH2 domain (Kd = 0.2 μM)",
+            "evidence_count": 47
+          },
+          {
+            "target_id": "sos1",
+            "target_name": "SOS1",
+            "interaction_type": "binds_to",
+            "strength": 0.89,
+            "description": "Recruits SOS1 guanine exchange factor to membrane, activating RAS",
+            "evidence_count": 52
+          }
+        ],
+        "cascade_effects": [
+          {
+            "pathway": ["GRB2", "SOS1", "RAS", "RAF", "MEK", "ERK"],
+            "impact_description": "GRB2 is the gatekeeper of MAPK cascade. Inhibiting GRB2-BCR-ABL stops all downstream signaling.",
+            "confidence": 0.96,
+            "experimental_support": "Established in canonical MAPK pathway"
+          }
+        ],
+        "evidence": [
+          {
+            "type": "paper",
+            "title": "Lowenstein et al. (1992) - The SH2 and SH3 domain-containing protein GRB2 links receptor tyrosine kinases to ras signaling",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1639728/",
+            "relevance_score": 0.98,
+            "key_finding": "First identification of GRB2's role in RTK-RAS signal transduction"
+          },
+          {
+            "type": "database",
+            "title": "PDB: GRB2 SH2 domain crystal structure (1BMB)",
+            "url": "https://www.rcsb.org/structure/1BMB",
+            "relevance_score": 0.92,
+            "key_finding": "High-resolution structure reveals phosphotyrosine binding pocket architecture"
+          }
+        ],
+        "recommendations": [
+          "Consider GRB2 SH2 domain as alternative drug target",
+          "Test existing SH2 inhibitors (e.g., from academic libraries) against your CML cells",
+          "Investigate GRB2 protein levels in patient samples as potential resistance mechanism"
+        ]
+      }
+    },
+    {
+      "id": "imatinib",
+      "name": "Imatinib",
+      "type": "drug",
+      "molecular_properties": {
+        "smiles": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5",
+        "ring_count": 4,
+        "functional_groups": ["NH2", "CONH"],
+        "molecular_weight": 493.6
+      },
+      "metadata": {
+        "database_id": "CHEMBL941",
+        "function": "ATP-competitive tyrosine kinase inhibitor"
+      },
+      "ai_analysis": {
+        "summary": "Imatinib (Gleevec) is the first-line treatment for CML, revolutionizing therapy with 80%+ response rates. However, resistance develops in 15-20% of patients, primarily through BCR-ABL kinase domain mutations.",
+        "key_insights": [
+          "Resistance mechanisms: T315I gatekeeper mutation (35% of resistant cases), BCR-ABL amplification (25%), alternative pathway activation (40%)",
+          "Your research focuses on non-ATP-site targeting to overcome resistance - this is a validated and promising strategy",
+          "Second-generation inhibitors (dasatinib, nilotinib) also target ATP site and face similar resistance issues"
+        ],
+        "connections": [
+          {
+            "target_id": "bcr-abl",
+            "target_name": "BCR-ABL",
+            "interaction_type": "inhibits",
+            "strength": 0.82,
+            "description": "Binds ATP-binding pocket in kinase domain, IC50 = 0.6 μM for BCR-ABL",
+            "evidence_count": 189
+          }
+        ],
+        "evidence": [
+          {
+            "type": "paper",
+            "title": "Druker et al. (2001) - Efficacy and safety of a specific inhibitor of BCR-ABL",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11259089/",
+            "relevance_score": 1.0,
+            "key_finding": "Landmark trial: 95% complete hematologic response in chronic phase CML"
+          },
+          {
+            "type": "paper",
+            "title": "Gorre et al. (2001) - Clinical resistance to imatinib via BCR-ABL gene mutation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11423618/",
+            "relevance_score": 0.94,
+            "key_finding": "First identification of T315I mutation causing clinical resistance"
+          },
+          {
+            "type": "database",
+            "title": "ChEMBL: Imatinib activity data",
+            "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/",
+            "relevance_score": 0.91,
+            "key_finding": "Comprehensive activity profile across 200+ kinases, high selectivity for ABL/KIT/PDGFR"
+          }
+        ],
+        "recommendations": [
+          "Test your Y177-targeting approach in imatinib-resistant cell lines (especially T315I mutant)",
+          "Explore combination: low-dose imatinib + Y177 inhibitor for synergistic effect",
+          "Y177 site is preserved even in T315I mutant - your approach should work against resistant disease"
+        ],
+        "patent_opportunities": [
+          "Combination therapy: imatinib + Y177 inhibitor for resistant CML",
+          "Biomarker-guided therapy: Y177 phosphorylation status predicts imatinib response"
+        ]
+      }
+    },
+    {
+      "id": "sos1",
+      "name": "SOS1",
+      "type": "binding_partner",
+      "molecular_properties": {
+        "sequence": "MSRRLGTRRPAQFKSPTSPRR",
+        "structure_type": "alpha_helix",
+        "binding_sites": ["GEF-domain", "proline-rich"],
+        "molecular_weight": 150000
+      },
+      "metadata": {
+        "database_id": "Q07889",
+        "organism": "Homo sapiens",
+        "function": "RAS guanine nucleotide exchange factor"
+      },
+      "ai_analysis": {
+        "summary": "SOS1 is recruited by GRB2 to activate RAS at the plasma membrane. It's a critical node in the signaling cascade downstream of BCR-ABL Y177.",
+        "key_insights": [
+          "Recently emerged as direct drug target (KRAS G12C inhibitors paved the way)",
+          "SOS1 inhibitors in clinical trials for RAS-driven cancers",
+          "Could be combination partner with your Y177-targeting strategy"
+        ],
+        "connections": [
+          {
+            "target_id": "grb2",
+            "target_name": "GRB2",
+            "interaction_type": "binds_to",
+            "strength": 0.89,
+            "description": "Constitutive binding via proline-rich region to GRB2 SH3 domains",
+            "evidence_count": 52
+          },
+          {
+            "target_id": "ras-pathway",
+            "target_name": "RAS Pathway",
+            "interaction_type": "activates",
+            "strength": 0.93,
+            "description": "Catalyzes GDP-GTP exchange on RAS proteins",
+            "evidence_count": 78
+          }
+        ],
+        "evidence": [
+          {
+            "type": "paper",
+            "title": "Hillig et al. (2019) - Discovery of potent SOS1 inhibitors",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30728502/",
+            "relevance_score": 0.89,
+            "key_finding": "First small molecule SOS1 inhibitors with cellular activity"
+          }
+        ],
+        "recommendations": [
+          "Monitor SOS1 inhibitor clinical trials - potential combination with Y177 approach"
+        ]
+      }
+    },
+    {
+      "id": "crkl",
+      "name": "CRKL",
+      "type": "binding_partner",
+      "molecular_properties": {
+        "sequence": "MAYVDIESELFQGDKPILSVNLYEAEPPY",
+        "structure_type": "beta_sheet",
+        "binding_sites": ["SH2-domain", "SH3-domain"],
+        "molecular_weight": 34000
+      },
+      "metadata": {
+        "database_id": "P46109",
+        "organism": "Homo sapiens",
+        "function": "Adapter protein for cell adhesion and migration"
+      },
+      "ai_analysis": {
+        "summary": "CRKL is an alternative BCR-ABL substrate involved in cell adhesion and migration. Less critical than GRB2 pathway but contributes to leukemic phenotype.",
+        "key_insights": [
+          "CRKL phosphorylation is used as pharmacodynamic biomarker for BCR-ABL inhibition in clinical trials",
+          "Your Y177 mutation may affect CRKL phosphorylation differently than ATP-site inhibitors"
+        ],
+        "connections": [
+          {
+            "target_id": "bcr-abl",
+            "target_name": "BCR-ABL",
+            "interaction_type": "binds_to",
+            "strength": 0.73,
+            "description": "Phosphorylated by BCR-ABL at multiple tyrosine residues",
+            "evidence_count": 34
+          }
+        ],
+        "evidence": [
+          {
+            "type": "paper",
+            "title": "de Jong et al. (1997) - Tyrosine 207 in CRKL is the BCR/ABL phosphorylation site",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9006990/",
+            "relevance_score": 0.85,
+            "key_finding": "Identified Y207 as main BCR-ABL phosphorylation site in CRKL"
+          }
+        ],
+        "recommendations": [
+          "Use CRKL phosphorylation as readout in your Y177 inhibitor screening assays"
+        ]
+      }
+    },
+    {
+      "id": "ras-pathway",
+      "name": "RAS/MAPK Pathway",
+      "type": "pathway",
+      "molecular_properties": {
+        "structure_type": "random_coil"
+      },
+      "metadata": {
+        "function": "Master regulator of cell proliferation and survival"
+      },
+      "ai_analysis": {
+        "summary": "The RAS/MAPK pathway is the primary mechanism by which BCR-ABL drives cell proliferation in CML. Your Y177 work directly targets this pathway at its origin point.",
+        "key_insights": [
+          "Mutant RAS found in 30% of all cancers - pathway is validated across oncology",
+          "Blocking at the GRB2-BCR-ABL node (Y177) is upstream of RAS mutations",
+          "Your approach would work even in cases with acquired RAS pathway mutations"
+        ],
+        "connections": [
+          {
+            "target_id": "sos1",
+            "target_name": "SOS1",
+            "interaction_type": "activates",
+            "strength": 0.93,
+            "description": "SOS1 initiates the cascade by activating RAS",
+            "evidence_count": 78
+          }
+        ],
+        "cascade_effects": [
+          {
+            "pathway": ["RAS", "RAF", "MEK", "ERK", "Nuclear transcription"],
+            "impact_description": "Activated ERK translocates to nucleus, phosphorylates transcription factors (ELK1, c-Fos), drives expression of proliferation genes (Cyclin D1, c-Myc)",
+            "confidence": 0.97,
+            "experimental_support": "This is one of the most well-studied signaling cascades in biology"
+          }
+        ],
+        "evidence": [
+          {
+            "type": "paper",
+            "title": "Downward (2003) - Targeting RAS signalling pathways in cancer therapy",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12724723/",
+            "relevance_score": 0.94,
+            "key_finding": "Comprehensive review of RAS pathway in cancer"
+          }
+        ],
+        "recommendations": [
+          "Measure ERK phosphorylation as downstream readout of Y177 inhibition efficacy",
+          "Consider proliferation markers (Ki67, Cyclin D1) as cellular endpoints"
+        ]
+      }
+    }
+  ],
+  "connections": [
+    {
+      "source": "bcr-abl",
+      "target": "grb2",
+      "type": "phosphorylates",
+      "strength": 0.95,
+      "evidence_count": 47
+    },
+    {
+      "source": "bcr-abl",
+      "target": "crkl",
+      "type": "phosphorylates",
+      "strength": 0.73,
+      "evidence_count": 34
+    },
+    {
+      "source": "imatinib",
+      "target": "bcr-abl",
+      "type": "inhibits",
+      "strength": 0.82,
+      "evidence_count": 189
+    },
+    {
+      "source": "grb2",
+      "target": "sos1",
+      "type": "binds_to",
+      "strength": 0.89,
+      "evidence_count": 52
+    },
+    {
+      "source": "sos1",
+      "target": "ras-pathway",
+      "type": "activates",
+      "strength": 0.93,
+      "evidence_count": 78
+    }
+  ],
+  "global_insights": [
+    "🎯 BREAKTHROUGH OPPORTUNITY: Y177 site is unexplored therapeutic target with clear patent landscape",
+    "💡 Your Experiment #19 validates Y177 as druggable target (40% proliferation reduction)",
+    "🔬 Recommended next steps: High-throughput screen for Y177-GRB2 disruptors, file provisional patent",
+    "📚 Strong evidence base: 234 papers analyzed, 98% site conservation, multiple confirming databases",
+    "⚡ Strategic advantage: Y177 approach works against imatinib-resistant BCR-ABL (T315I mutation preserved)",
+    "🌊 Cascade analysis reveals dual pathway impact: both MAPK and PI3K/AKT affected by Y177 disruption"
+  ]
+}
+
